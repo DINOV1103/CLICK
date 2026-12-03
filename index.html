@@ -4,195 +4,229 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Click Superapp</title>
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="manifest.json">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { background-color: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; overscroll-behavior-y: none; }
-        .app-container { max-width: 420px; margin: 0 auto; height: 100dvh; background-color: #121212; position: relative; display: flex; flex-direction: column; overflow: hidden; }
-        .content-area { flex: 1; overflow-y: auto; padding-bottom: 90px; scrollbar-width: none; }
+        .app-container { max-width: 440px; margin: 0 auto; height: 100dvh; background-color: #000000; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+        .content-area { flex: 1; overflow-y: auto; padding-bottom: 92px; scrollbar-width: none; }
         .content-area::-webkit-scrollbar { display: none; }
-        
-        .bottom-nav { position: absolute; bottom: 0; width: 100%; background-color: #1c1c1e; display: flex; justify-content: space-between; padding: 12px 15px 25px 15px; z-index: 50; border-top: 1px solid #2c2c2e; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: #8e8e93; font-size: 10px; gap: 5px; cursor: pointer; width: 20%; font-weight: 500;}
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { scrollbar-width: none; }
+
+        .bottom-nav { position: absolute; bottom: 0; width: 100%; background-color: #0a0a0a; display: flex; justify-content: space-between; padding: 10px 14px 24px 14px; z-index: 50; border-top: 1px solid #1c1c1e; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #8e8e93; font-size: 10.5px; gap: 5px; cursor: pointer; width: 20%; font-weight: 500; }
         .nav-item.active { color: #2196f3; }
-        
+
         .card-bg { background-color: #1c1c1e; }
         .payment-card-bg { background-color: #242426; }
-        
-        .floating-btn { position: absolute; bottom: 95px; right: 20px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #333, #111); display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.6); z-index: 40; border: 1px solid #444; cursor: pointer; }
-        
+
+        .floating-btn { position: absolute; bottom: 100px; right: 18px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3a3a3c, #0d0d0d); display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 18px rgba(0,0,0,0.7); z-index: 40; border: 1px solid #3a3a3c; cursor: pointer; }
+
         .loader { border: 2px solid #333; border-top: 2px solid #2196f3; border-radius: 50%; width: 16px; height: 16px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .fade-in { animation: fadeIn 0.3s ease-in-out forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        #transferAmount::placeholder { color: #6b7280; }
-        
+        #transferAmount::placeholder, #cardTransferAmount::placeholder { color: #6b7280; }
+
         .slide-in-right { animation: slideInRight 0.25s ease-out forwards; }
         .slide-out-right { animation: slideOutRight 0.25s ease-in forwards; }
         @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
         @keyframes slideOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
 
         .sheet-up { transform: translateY(0) !important; }
+
+        /* Keyhole shape for Click Uyim */
+        .keyhole { position: relative; width: 14px; height: 18px; }
+        .keyhole::before { content:""; position:absolute; top:0; left:3px; width:8px; height:8px; background:#fff; border-radius:50%; }
+        .keyhole::after { content:""; position:absolute; bottom:0; left:5px; width:4px; height:9px; background:#fff; border-radius:2px; }
     </style>
 </head>
 <body>
 
 <div class="app-container">
-    
-    <!-- ASOSIY OYNA -->
+
+    <!-- ===================== ASOSIY OYNA ===================== -->
     <div id="screen-home" class="content-area block">
         <!-- Header -->
-        <div class="flex items-center justify-between p-4 gap-3 pt-5">
-            <div class="relative">
-                <img src="https://ui-avatars.com/api/?name=M&background=0D8ABC&color=fff&font-size=0.6" alt="User" class="w-10 h-10 rounded-full border-[1.5px] border-[#2196f3]">
-                <div class="absolute bottom-0 right-0 bg-[#2196f3] rounded-full w-3.5 h-3.5 flex items-center justify-center border-2 border-[#121212]"><i class="fas fa-check text-[8px] text-white"></i></div>
+        <div class="flex items-center justify-between px-4 gap-3 pt-4 pb-1">
+            <div class="relative shrink-0">
+                <div class="w-11 h-11 rounded-full border-[2px] border-[#2196f3] p-[1px] overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#1a3a5c] to-[#0d1f33]">
+                    <i class="fas fa-user text-gray-300 text-lg"></i>
+                </div>
+                <div class="absolute -bottom-0.5 -right-0.5 bg-[#2196f3] rounded-full w-[18px] h-[18px] flex items-center justify-center border-2 border-black"><i class="fas fa-check text-[9px] text-white"></i></div>
             </div>
-            <div class="flex-1 bg-[#1c1c1e] rounded-xl flex items-center px-3 py-2.5">
-                <i class="fas fa-search text-gray-500 mr-2 text-sm"></i>
-                <input type="text" placeholder="Qidiruv" class="bg-transparent border-none outline-none text-sm text-white w-full">
+            <div class="flex-1 bg-[#1c1c1e] rounded-2xl flex items-center px-4 py-3">
+                <i class="fas fa-search text-gray-500 mr-2.5 text-[15px]"></i>
+                <input type="text" placeholder="Qidiruv" class="bg-transparent border-none outline-none text-[15px] text-white w-full placeholder-gray-500">
             </div>
-            <div class="text-[#2196f3] text-[22px] relative">
+            <div class="text-[#2196f3] text-[24px] relative shrink-0">
                 <i class="fas fa-bell"></i>
             </div>
         </div>
 
-        <!-- Balance & Keshbek -->
-        <div class="px-4 py-2">
-            <p class="text-gray-400 text-[13px] mb-1">Umumiy balans</p>
-            <div class="flex items-center justify-between">
-                <h1 class="text-[32px] font-bold tracking-tight"><span id="homeTotalBalance">12 550 000</span> so'm</h1>
-                <i class="fas fa-eye text-gray-400 text-lg"></i>
+        <!-- Balance -->
+        <div class="px-4 pt-3 pb-1 relative">
+            <!-- ClickBusiness side tab -->
+            <div class="absolute left-0 top-[6px] bg-white rounded-r-xl pl-1 pr-1.5 py-3 flex items-center z-20 shadow-md">
+                <span style="writing-mode: vertical-rl; transform: rotate(180deg);" class="text-[12px] font-extrabold leading-none flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-[#0a84ff] inline-block"></span><span class="text-black">click</span><span class="text-[#7b2ff7]">Business</span>
+                </span>
             </div>
-            
-            <div class="flex items-center justify-between mt-4">
-                <div>
-                    <p class="text-gray-500 text-[12px] flex items-center gap-1.5 mb-0.5">
-                        <span class="w-[18px] h-[18px] bg-[#ffb300] rounded-full flex items-center justify-center shadow-sm">
-                            <i class="fas fa-coins text-white text-[10px]"></i>
-                        </span> 
-                        Keshbek
-                    </p>
-                    <h2 class="text-[#ffb300] text-[16px] font-bold"><span id="homeCashback">2 458</span> so'm</h2>
+
+            <div class="pl-10">
+                <p class="text-gray-400 text-[15px]">Umumiy balans</p>
+                <div class="flex items-center justify-between mt-0.5">
+                    <h1 class="text-[34px] font-extrabold tracking-tight leading-none"><span id="homeTotalBalance">0</span> <span class="font-bold">so'm</span></h1>
+                    <i class="far fa-eye text-gray-400 text-[22px] mr-1"></i>
                 </div>
-                <button class="bg-[#1c1c1e] text-[#2196f3] text-[11px] font-medium px-3.5 py-2 rounded-full flex items-center gap-1.5 border border-[#2c2c2e]">
-                    <i class="far fa-clock text-[13px]"></i> Monitoring obuna orqali
-                </button>
+
+                <p class="text-gray-400 text-[15px] mt-4">Mening hamyonim</p>
+                <div class="flex items-center justify-between mt-1.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-[#2196f3] flex items-center justify-center"><i class="fas fa-wallet text-white text-[15px]"></i></span>
+                        <span class="text-[19px] font-bold"><span id="homeCashback">0</span> so'm</span>
+                    </div>
+                    <div class="bg-white rounded-full pl-3 pr-4 py-2.5 flex items-center gap-1.5 shadow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 20H3L12 3Z" fill="#1f6fe0"/><path d="M12 9.5L16 17H8L12 9.5Z" fill="#fff"/></svg>
+                        <span class="text-[#15317a] font-extrabold text-[18px] tracking-tight">asaxiy</span>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Quick Actions Grid -->
-        <div class="grid grid-cols-4 gap-2.5 p-4 mt-2">
-            <div class="card-bg rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 aspect-[1/1.05]">
-                <i class="fas fa-barcode text-[#2196f3] text-[22px]"></i>
-                <span class="text-[11px] font-medium leading-tight text-gray-200">Click<br>Pass</span>
+        <div class="grid grid-cols-4 gap-2.5 px-4 pt-5 pb-1">
+            <div class="card-bg rounded-2xl py-4 flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-barcode text-[#2196f3] text-[26px]"></i>
+                <span class="text-[12px] font-medium leading-tight text-gray-200">Click<br>Pass</span>
             </div>
-            <div class="card-bg rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 aspect-[1/1.05]">
-                <i class="fas fa-mobile-alt text-[#2196f3] text-[22px]"></i>
-                <span class="text-[11px] font-medium leading-tight text-gray-200">Click<br>Boom</span>
+            <div class="card-bg rounded-2xl py-4 flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-mobile-screen-button text-[#2196f3] text-[26px]"></i>
+                <span class="text-[12px] font-medium leading-tight text-gray-200">Click<br>Boom</span>
             </div>
-            <div class="card-bg rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 aspect-[1/1.05]">
-                <i class="fas fa-credit-card text-[#2196f3] text-[22px]"></i>
-                <span class="text-[11px] font-medium leading-tight text-gray-200">Kartalar va<br>hamyon</span>
+            <div class="card-bg rounded-2xl py-4 flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="far fa-credit-card text-[#2196f3] text-[26px]"></i>
+                <span class="text-[12px] font-medium leading-tight text-gray-200">Kartalar va<br>hamyon</span>
             </div>
-            <div class="card-bg rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-2 aspect-[1/1.05]">
-                <i class="fas fa-qrcode text-[#2196f3] text-[22px]"></i>
-                <span class="text-[11px] font-medium leading-tight text-gray-200">QR<br>skaner</span>
+            <div class="card-bg rounded-2xl py-4 flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-qrcode text-[#2196f3] text-[26px]"></i>
+                <span class="text-[12px] font-medium leading-tight text-gray-200">QR<br>skaner</span>
             </div>
         </div>
 
         <!-- Mening Click -->
-        <div class="px-4">
-            <div class="card-bg rounded-[18px] p-4 flex items-center justify-between">
+        <div class="px-4 mt-3">
+            <div class="card-bg rounded-2xl p-4 flex items-center justify-between">
                 <div class="flex items-center gap-3.5">
-                    <div class="bg-gradient-to-tr from-cyan-400 to-blue-600 w-9 h-9 rounded-full flex items-center justify-center shadow-lg"><i class="fas fa-star text-white text-[14px]"></i></div>
+                    <div class="w-10 h-10 rounded-[13px] bg-gradient-to-br from-[#22d3ee] to-[#2563eb] flex items-center justify-center shadow-lg shrink-0">
+                        <span class="w-4 h-4 bg-white/90" style="clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);"></span>
+                    </div>
                     <div>
-                        <h3 class="text-[15px] font-bold text-white">Mening Click</h3>
-                        <p class="text-[12px] text-gray-400 mt-0.5">Muhim voqealarni ko'ring</p>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-[16px] font-bold text-white">Mening Click</h3>
+                            <span class="bg-[#2196f3] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">NEW</span>
+                        </div>
+                        <p class="text-[12.5px] text-gray-400 mt-0.5 leading-snug">Uy yoki Avto qo'shing va muhim<br>voqealarni kuzating</p>
                     </div>
                 </div>
-                <i class="fas fa-chevron-right text-gray-500 text-sm"></i>
+                <i class="fas fa-chevron-right text-gray-500 text-sm shrink-0 ml-2"></i>
             </div>
         </div>
 
-        <!-- Banner -->
-        <div class="px-4 mt-4 flex gap-3">
-            <div class="w-10 bg-[#1c1c1e] rounded-l-[18px] overflow-hidden relative">
-                 <div class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-12 bg-gray-600 rounded-l-full opacity-30"></div>
-            </div>
-            <div class="flex-1 h-[90px] bg-gradient-to-r from-[#003366] to-[#0088ff] rounded-[18px] flex items-center justify-center relative overflow-hidden">
-                <div class="absolute left-0 top-0 bottom-0 w-9 bg-[#001f3f] flex items-center justify-center">
-                    <span class="text-white text-[10px] transform -rotate-90 whitespace-nowrap opacity-90 font-medium">Chipta sotib olish</span>
+        <!-- Banner (carousel-style) -->
+        <div class="mt-4 flex items-stretch gap-2 px-2 overflow-hidden">
+            <div class="w-3 rounded-xl bg-[#1c1c1e] shrink-0"></div>
+            <div class="flex-1 h-[108px] rounded-2xl relative overflow-hidden" style="background: linear-gradient(110deg, #1565d8 0%, #2b86ff 55%, #4aa0ff 100%);">
+                <!-- landmark silhouette -->
+                <svg class="absolute right-0 bottom-0 h-full w-[55%] opacity-90" viewBox="0 0 200 110" preserveAspectRatio="xMaxYMax slice">
+                    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0ff"/><stop offset="1" stop-color="#2b86ff"/></linearGradient></defs>
+                    <circle cx="150" cy="78" r="26" fill="#1b5fc0" opacity="0.5"/>
+                    <rect x="120" y="60" width="60" height="50" fill="#13559f" opacity="0.6"/>
+                    <path d="M150 34 C135 48 135 64 150 64 C165 64 165 48 150 34 Z" fill="#0f4f97" opacity="0.7"/>
+                    <rect x="112" y="40" width="7" height="70" fill="#0f4f97" opacity="0.7"/>
+                    <rect x="182" y="40" width="7" height="70" fill="#0f4f97" opacity="0.7"/>
+                    <path d="M115.5 34 l4 6 h-8 Z" fill="#0f4f97" opacity="0.7"/>
+                    <path d="M185.5 34 l4 6 h-8 Z" fill="#0f4f97" opacity="0.7"/>
+                </svg>
+                <div class="absolute top-2.5 right-3 bg-[#ff4d2e] text-white text-[12px] font-bold px-2.5 py-1 rounded-full z-10">-57% chegirma</div>
+                <div class="relative z-10 p-4 h-full flex flex-col justify-between max-w-[62%]">
+                    <h2 class="text-white font-extrabold text-[19px] leading-tight drop-shadow">Qaynoq turlar<br>qaynoq narxlarda!</h2>
+                    <button class="bg-[#ff4d2e] text-white font-bold text-[13px] px-5 py-1.5 rounded-full w-fit">Ko'rish</button>
                 </div>
-                <div class="pl-8 text-center w-full">
-                    <h2 class="text-white font-black text-[20px] uppercase tracking-[0.1em] drop-shadow-md leading-tight">SUBLIMATION<br><span class="text-[16px]">FESTIVAL</span></h2>
-                    <p class="text-[8px] text-blue-200 tracking-widest mt-1">YIL VOQEASI | OKTABR 10-11</p>
+                <div class="absolute bottom-2.5 right-3 flex items-center gap-1.5 z-10">
+                    <div class="w-8 h-8 rounded-xl bg-[#ff4d2e] flex items-center justify-center text-white text-[11px] font-bold"><i class="fas fa-percent"></i></div>
+                    <div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center"><i class="fas fa-plane text-[#2196f3] text-[13px]"></i></div>
                 </div>
             </div>
+            <div class="w-3 rounded-xl bg-[#1c1c1e] shrink-0"></div>
         </div>
 
         <!-- Mini Apps -->
         <div class="px-4 mt-6">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-[17px] font-bold">Mini Apps</h3>
-                <span class="text-[#2196f3] text-[13px] font-medium">Barchasi</span>
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-[19px] font-bold">Mini Apps</h3>
+                <span class="text-[#2196f3] text-[14px] font-medium">Barchasi</span>
             </div>
-            
-            <div class="grid grid-cols-4 gap-2 mb-4">
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-12 h-12 rounded-[14px] bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center"><i class="fas fa-heart text-white text-[22px]"></i></div>
-                    <span class="text-[10px] text-center text-gray-300 font-medium">Inson Uchun</span>
+
+            <div class="grid grid-cols-4 gap-2 relative">
+                <div class="flex flex-col items-center gap-2.5">
+                    <div class="w-14 h-14 flex items-center justify-center"><i class="fas fa-car-side text-[#22c55e] text-[32px]"></i></div>
+                    <span class="text-[12px] text-center text-gray-200 font-medium">Click Avto</span>
                 </div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-12 h-12 rounded-[14px] bg-[#1c1c1e] flex items-center justify-center"><i class="fas fa-shield-alt text-purple-500 text-[22px]"></i></div>
-                    <span class="text-[10px] text-center text-gray-300 font-medium">Click Uyim</span>
+                <div class="flex flex-col items-center gap-2.5">
+                    <div class="w-14 h-14 flex items-center justify-center">
+                        <div class="w-9 h-11 bg-gradient-to-b from-[#8b3df5] to-[#6d28d9] rounded-t-full flex items-start justify-center pt-2"><div class="keyhole"></div></div>
+                    </div>
+                    <span class="text-[12px] text-center text-gray-200 font-medium">Click Uyim</span>
                 </div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-12 h-12 rounded-[14px] bg-gradient-to-br from-purple-500 to-fuchsia-500 flex items-center justify-center"><i class="fas fa-plane text-white text-[22px]"></i></div>
-                    <span class="text-[10px] text-center text-gray-300 font-medium">Click Travel</span>
+                <div class="flex flex-col items-center gap-2.5">
+                    <div class="w-14 h-14 flex items-center justify-center relative">
+                        <i class="fas fa-heart text-[#ff5a2e] text-[34px]"></i>
+                        <i class="fas fa-seedling text-white text-[14px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <span class="text-[12px] text-center text-gray-200 font-medium">Inson Uchun</span>
                 </div>
-                <div class="flex flex-col items-center gap-2">
-                    <div class="w-12 h-12 rounded-[14px] bg-[#1c1c1e] flex items-center justify-center"><i class="fas fa-crown text-white text-[22px]"></i></div>
-                    <span class="text-[10px] text-center text-gray-300 font-medium">Click ...</span>
+                <div class="flex flex-col items-center gap-2.5">
+                    <div class="w-14 h-14 rounded-2xl bg-[#1c1c1e] flex items-center justify-center"><i class="fas fa-crown text-white text-[26px]"></i></div>
+                    <span class="text-[12px] text-center text-gray-200 font-medium">Click ...</span>
                 </div>
             </div>
 
-            <div class="bg-[#ff8c00] rounded-xl py-3 px-4 flex items-center justify-between mt-3 mb-6">
-                <div class="flex items-center gap-2 text-white font-bold text-sm">
-                    <i class="fas fa-shield-virus text-lg"></i>
+            <div class="flex justify-center mt-4 mb-8">
+                <div class="bg-[#ff8c1a] rounded-full py-3 px-6 flex items-center gap-2.5 text-white font-bold text-[15px] shadow-lg">
+                    <i class="fas fa-shield-halved text-[17px]"></i>
                     Antivirus tekshiruvi
+                    <i class="fas fa-chevron-right text-[13px] ml-1"></i>
                 </div>
-                <i class="fas fa-chevron-right text-white text-sm"></i>
             </div>
         </div>
     </div>
 
-    <!-- O'TKAZMALAR OYNA -->
+    <!-- ===================== O'TKAZMALAR OYNA ===================== -->
     <div id="screen-transfer" class="content-area hidden">
-        <h2 class="text-center font-bold text-[17px] py-4 pt-5">O'tkazmalar</h2>
-        
+        <h2 class="text-center font-bold text-[18px] py-4 pt-5">O'tkazmalar</h2>
+
         <div class="px-4 mb-5">
-            <div class="card-bg rounded-[16px] p-1.5 flex items-center border border-[#2c2c2e]">
-                <input type="text" id="cardInput" inputmode="numeric" placeholder="Karta, hamyon yoki telefon raqami" class="bg-transparent border-none outline-none text-[14px] text-white w-full p-2.5 placeholder-gray-500">
-                <div class="flex gap-4 px-3 border-l border-[#2c2c2e]">
-                    <i class="fas fa-user-circle text-[#2196f3] text-[22px]"></i>
-                    <i class="fas fa-expand text-[#2196f3] text-[20px]"></i>
+            <div class="card-bg rounded-2xl p-1.5 flex items-center">
+                <input type="text" id="cardInput" inputmode="numeric" placeholder="Karta, hamyon yoki telefon raqami" class="bg-transparent border-none outline-none text-[14px] text-white w-full px-3 py-2.5 placeholder-gray-500">
+                <div class="flex gap-3 px-3 items-center shrink-0">
+                    <span class="w-8 h-8 rounded-full bg-[#2196f3] flex items-center justify-center"><i class="fas fa-user text-white text-[15px]"></i></span>
+                    <i class="fas fa-expand text-[#2196f3] text-[21px]"></i>
                 </div>
             </div>
-            
+
             <div id="receiverInfo" class="hidden mt-3 px-1 fade-in">
-                <!-- Loader State -->
                 <div id="loadingState" class="bg-[#1c1c1e] rounded-xl p-3 border border-[#2c2c2e] flex items-center gap-3">
                     <div class="loader"></div>
                     <p class="text-[13px] text-gray-400">Karta ma'lumotlari tekshirilmoqda...</p>
                 </div>
-                
-                <!-- QO'LDA ISM Yozish State -->
                 <div id="successState" class="hidden bg-[#1c1c1e] rounded-xl p-4 border border-[#2196f3]/30 flex flex-col gap-3">
                     <p class="text-[12px] text-[#2196f3] font-medium mb-0.5">Qabul qiluvchi ismini qo'lda kiriting:</p>
                     <input type="text" id="manualReceiverNameInput" class="bg-transparent border-b border-gray-600 outline-none text-white text-[15px] font-bold pb-1.5 uppercase placeholder-gray-600 focus:border-[#2196f3] transition-colors" placeholder="MASALAN: ALISHER T.">
@@ -202,61 +236,208 @@
         </div>
 
         <div class="flex gap-2.5 px-4 overflow-x-auto pb-4 scrollbar-none">
-            <div class="card-bg rounded-2xl min-w-[100px] h-24 flex flex-col items-center justify-center text-center gap-2">
-                <i class="fas fa-exchange-alt text-[#2196f3] text-[22px]"></i>
-                <span class="text-[12px] font-medium text-gray-200">Kartalarim<br>orasida</span>
+            <div class="card-bg rounded-2xl min-w-[104px] h-[100px] flex flex-col items-center justify-center text-center gap-2.5 cursor-pointer active:opacity-70" onclick="openCardTransfer()">
+                <i class="fas fa-right-left text-[#2196f3] text-[24px]"></i>
+                <span class="text-[12px] font-medium text-gray-200 leading-tight">Kartalarim<br>orasida</span>
             </div>
-            <div class="card-bg rounded-2xl min-w-[100px] h-24 flex flex-col items-center justify-center text-center gap-2">
-                <i class="fas fa-sign-in-alt text-[#2196f3] text-[22px]"></i>
-                <span class="text-[12px] font-medium text-gray-200">Pul<br>so'rash</span>
+            <div class="card-bg rounded-2xl min-w-[104px] h-[100px] flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-arrow-right-to-bracket text-[#2196f3] text-[24px]"></i>
+                <span class="text-[12px] font-medium text-gray-200 leading-tight">Pul<br>so'rash</span>
             </div>
-            <div class="card-bg rounded-2xl min-w-[100px] h-24 flex flex-col items-center justify-center text-center gap-2">
-                <i class="fas fa-hand-holding-usd text-[#2196f3] text-[22px]"></i>
-                <span class="text-[12px] font-medium text-gray-200">Qarzga<br>berish</span>
+            <div class="card-bg rounded-2xl min-w-[104px] h-[100px] flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-hand-holding-heart text-[#2196f3] text-[24px]"></i>
+                <span class="text-[12px] font-medium text-gray-200 leading-tight">Qarzga<br>berish</span>
             </div>
-            <div class="card-bg rounded-2xl min-w-[100px] h-24 flex flex-col items-center justify-center text-center gap-2">
-                <i class="fas fa-mobile-alt text-[#2196f3] text-[22px]"></i>
-                <span class="text-[12px] font-medium text-gray-200">Click<br>Boom</span>
+            <div class="card-bg rounded-2xl min-w-[104px] h-[100px] flex flex-col items-center justify-center text-center gap-2.5">
+                <i class="fas fa-mobile-screen-button text-[#2196f3] text-[24px]"></i>
+                <span class="text-[12px] font-medium text-gray-200 leading-tight">Click<br>Boom</span>
+            </div>
+        </div>
+
+        <!-- Telefon raqami orqali -->
+        <div class="px-4 mb-6">
+            <div class="card-bg rounded-2xl p-4 flex items-center justify-between cursor-pointer active:opacity-70">
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-mobile-screen-button text-[#2196f3] text-[24px] w-6 text-center"></i>
+                    <span class="text-[16px] font-medium text-white">Telefon raqami orqali</span>
+                </div>
+                <i class="fas fa-chevron-right text-gray-500 text-[15px]"></i>
             </div>
         </div>
 
         <!-- Favorites List -->
-        <div class="px-4 pb-10 mt-2">
-            <h3 class="text-[15px] font-bold mb-3">Saralanganlar</h3>
+        <div class="px-4 pb-10">
+            <h3 class="text-[16px] font-bold mb-3">Saralanganlar</h3>
             <div class="flex flex-col gap-2.5">
-                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('ROBIYA X.', 'Uzcard *0869')">
-                    <div class="flex items-center gap-3">
-                        <div class="w-[42px] h-[42px] rounded-full bg-[#0d1f15] border border-green-900 flex items-center justify-center"><i class="fas fa-circle-notch text-green-500 text-xl"></i></div>
+
+                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('XOLIKOVA R.', 'Uzcard *0869')">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-[46px] h-[46px] rounded-2xl bg-black border border-[#2c2c2e] flex items-center justify-center"><i class="fas fa-circle-notch text-[#1db954] text-[22px]"></i></div>
                         <div>
-                            <h4 class="text-[15px] font-bold">Robiya X.</h4>
-                            <p class="text-[13px] text-gray-400 mt-0.5">Uzcard *0869</p>
+                            <h4 class="text-[16px] font-bold">Xolikova R.</h4>
+                            <p class="text-[14px] text-gray-400 mt-0.5">Uzcard *0869</p>
                         </div>
                     </div>
-                    <div class="text-right flex flex-col items-end gap-1">
-                        <i class="fas fa-star text-gray-500 text-[13px]"></i>
-                        <p class="text-[11px] text-gray-400">08 apr</p>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-pen text-[15px]"></i>
+                        <span class="w-px h-5 bg-[#3a3a3c]"></span>
+                        <i class="fas fa-star text-[17px]"></i>
                     </div>
                 </div>
-                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('MAVLUDA N.', 'Uzcard *5230')">
-                    <div class="flex items-center gap-3">
-                        <div class="w-[42px] h-[42px] rounded-full bg-[#0d1627] border border-blue-900 flex items-center justify-center"><i class="fas fa-caret-up text-cyan-400 text-2xl"></i></div>
+
+                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('MAVLUDA N.', '986035******5230')">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-[46px] h-[46px] rounded-2xl bg-black border border-[#2c2c2e] flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4 L20 19 H4 Z" fill="none" stroke="#3ea6ff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+                        </div>
                         <div>
-                            <h4 class="text-[15px] font-bold">Mavluda N.</h4>
-                            <p class="text-[13px] text-gray-400 mt-0.5">986035******5230</p>
+                            <h4 class="text-[16px] font-bold">Mavluda N.</h4>
+                            <p class="text-[14px] text-gray-400 mt-0.5">986035******5230</p>
                         </div>
                     </div>
-                    <div class="text-right flex flex-col items-end gap-1">
-                        <i class="fas fa-star text-gray-500 text-[13px]"></i>
-                        <p class="text-[11px] text-gray-400">26 fev</p>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-pen text-[15px]"></i>
+                        <span class="w-px h-5 bg-[#3a3a3c]"></span>
+                        <i class="fas fa-star text-[17px]"></i>
                     </div>
                 </div>
+
+                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('DILSHODBEK Q.', '99894******42')">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-[46px] h-[46px] rounded-full bg-gradient-to-br from-[#5a2e1a] to-[#1a1a1a] flex items-center justify-center text-[14px] font-bold text-gray-200">DQ</div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h4 class="text-[16px] font-bold">Dilshodbek Q.</h4>
+                                <i class="fas fa-circle-check text-[#2196f3] text-[14px]"></i>
+                            </div>
+                            <p class="text-[14px] text-gray-400 mt-0.5">99894******42</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-pen text-[15px]"></i>
+                        <span class="w-px h-5 bg-[#3a3a3c]"></span>
+                        <i class="fas fa-star text-[17px]"></i>
+                    </div>
+                </div>
+
+                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('XALIKOVA X.', 'Uzcard *1141')">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-[46px] h-[46px] rounded-2xl bg-[#e11d2a] flex items-center justify-center"><i class="fas fa-arrow-trend-up text-white text-[20px]"></i></div>
+                        <div>
+                            <h4 class="text-[16px] font-bold">Xalikova X.</h4>
+                            <p class="text-[14px] text-gray-400 mt-0.5">Uzcard *1141</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-pen text-[15px]"></i>
+                        <span class="w-px h-5 bg-[#3a3a3c]"></span>
+                        <i class="fas fa-star text-[17px]"></i>
+                    </div>
+                </div>
+
+                <div class="card-bg rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:opacity-70" onclick="openPaymentScreen('NARMETOV B.', 'Uzcard *9876')">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-[46px] h-[46px] rounded-2xl bg-black border border-[#2c2c2e] flex items-center justify-center">
+                            <i class="fas fa-clone text-[#17b890] text-[19px]"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[16px] font-bold">Narmetov B.</h4>
+                            <p class="text-[14px] text-gray-400 mt-0.5">Uzcard *9876</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <i class="fas fa-pen text-[15px]"></i>
+                        <span class="w-px h-5 bg-[#3a3a3c]"></span>
+                        <i class="fas fa-star text-[17px]"></i>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <!-- O'TKAZMA TAFSILOTLARI OYNASI -->
-    <div id="screen-payment-details" class="absolute inset-0 bg-[#121212] z-[100] hidden flex flex-col h-full w-full">
+    <!-- ===================== KARTALARIM ORASIDA O'TKAZMA OYNASI ===================== -->
+    <div id="screen-card-transfer" class="absolute inset-0 bg-black z-[100] hidden flex flex-col h-full w-full">
         <!-- Header -->
+        <div class="flex items-center justify-between px-4 py-4 pt-5">
+            <i class="fas fa-chevron-left text-white text-xl p-1 cursor-pointer" onclick="closeCardTransfer()"></i>
+            <h2 class="text-white font-bold text-[17px]">Kartalarim orasida o'tkazma</h2>
+            <i class="fas fa-circle-info text-[#2196f3] text-xl"></i>
+        </div>
+
+        <div class="flex-1 overflow-y-auto scrollbar-none px-4">
+            <!-- Kartadan -->
+            <p class="text-gray-400 text-[15px] mb-2 mt-2">Kartadan</p>
+            <div class="flex gap-3 overflow-x-auto scrollbar-none -mx-4 px-4">
+                <div class="payment-card-bg rounded-2xl p-4 flex items-center justify-between min-w-[88%] shrink-0">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-black flex items-center justify-center overflow-hidden">
+                            <svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 22 L16 8 M14 22 L22 8" stroke="#3ddc84" stroke-width="4" stroke-linecap="round"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-[15px] text-white flex items-center gap-1.5"><span class="tracking-widest">•••••</span> so'm <i class="fas fa-circle-info text-[#2196f3] text-[12px]"></i></p>
+                            <h4 class="text-[15px] font-bold text-white mt-0.5">ZAYRIDDINOV MUKHIDDI...</h4>
+                            <p class="text-[13px] text-gray-400 mt-0.5 flex items-center gap-1.5"><span class="font-serif font-bold italic">V</span> * 3777</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-card-bg rounded-2xl p-4 flex items-center min-w-[88%] shrink-0 opacity-90">
+                    <div class="w-12 h-12 rounded-lg bg-[#1f2d7a] flex items-center justify-center mr-4"><span class="text-[#e040fb] font-black text-lg">i</span></div>
+                    <div><h4 class="text-[15px] font-bold text-white">Карта HUMO</h4><p class="text-[13px] text-gray-400 mt-0.5">H * 8191</p></div>
+                </div>
+            </div>
+
+            <!-- Swap button -->
+            <div class="flex justify-center my-3">
+                <div class="w-11 h-11 bg-[#2196f3] rounded-full flex items-center justify-center shadow-lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V4"/><path d="M4 7l3-3 3 3"/><path d="M17 3v17"/><path d="M14 17l3 3 3-3"/></svg></div>
+            </div>
+
+            <!-- Kartaga -->
+            <p class="text-gray-400 text-[15px] mb-2">Kartaga</p>
+            <div class="flex gap-3 overflow-x-auto scrollbar-none -mx-4 px-4">
+                <div class="payment-card-bg rounded-2xl p-4 flex items-center min-w-[88%] shrink-0">
+                    <div class="w-12 h-12 rounded-lg bg-[#1f2d7a] flex items-center justify-center mr-4 relative">
+                        <span class="text-[#e040fb] font-black text-xl">i</span>
+                    </div>
+                    <div>
+                        <h4 class="text-[18px] font-bold text-white">0 <span class="text-[15px] font-normal">so'm</span></h4>
+                        <p class="text-[14px] text-gray-300 mt-0.5">Карта HUMO</p>
+                        <p class="text-[13px] text-gray-400 mt-0.5 flex items-center gap-1.5"><span class="text-[#f5a623] font-bold italic">H</span> * 8191</p>
+                    </div>
+                </div>
+                <div class="payment-card-bg rounded-2xl p-4 flex items-center min-w-[88%] shrink-0 opacity-90">
+                    <div class="w-12 h-12 rounded-lg bg-black flex items-center justify-center mr-4">
+                        <svg width="26" height="26" viewBox="0 0 30 30"><path d="M8 22 L16 8 M14 22 L22 8" stroke="#3ddc84" stroke-width="4" stroke-linecap="round"/></svg>
+                    </div>
+                    <div><h4 class="text-[15px] font-bold text-white">VISA * 3777</h4><p class="text-[13px] text-gray-400 mt-0.5">Hamkorbank</p></div>
+                </div>
+            </div>
+
+            <!-- Promo -->
+            <div class="card-bg rounded-2xl p-3.5 flex items-center gap-3 mt-5">
+                <div class="w-9 h-9 rounded-full bg-black flex items-center justify-center shrink-0"><i class="fas fa-crown text-white text-[14px]"></i></div>
+                <p class="text-[13px] text-gray-300 flex-1 leading-snug">To'lovlar uchun oshirilgan keshbek va boshqa imtiyozlar Click Obunasi bilan</p>
+                <i class="fas fa-xmark text-gray-500 text-lg shrink-0"></i>
+            </div>
+        </div>
+
+        <!-- Bottom input bar -->
+        <div class="px-4 pb-6 pt-2">
+            <div class="flex items-center gap-2.5">
+                <div class="flex-1 flex items-center bg-[#1c1c1e] rounded-2xl border border-[#ff4d2e] px-4 py-3.5">
+                    <input type="text" id="cardTransferAmount" inputmode="numeric" placeholder="Summani kiriting" class="bg-transparent outline-none border-none text-white text-[15px] w-full placeholder-gray-500">
+                    <button class="flex items-center gap-1.5 text-gray-300 text-[13px] whitespace-nowrap ml-2" onclick="document.getElementById('cardTransferAmount').value = formatNumber(0); document.getElementById('cardTransferAmount').value='';">
+                        <i class="fas fa-hand-pointer"></i> <span class="leading-tight text-right">Hamma<br>pulni</span>
+                    </button>
+                </div>
+                <button class="w-12 h-12 bg-[#2a2a2c] rounded-2xl flex items-center justify-center shrink-0"><i class="fas fa-arrow-right text-gray-400 text-lg"></i></button>
+            </div>
+            <p class="text-[#ff4d2e] text-[14px] mt-3 leading-snug">Ushbu turdagi kartalar o'rtasida pul o'tkazmalarini vaqtincha amalga oshirish mumkin emas</p>
+        </div>
+    </div>
+
+    <!-- ===================== O'TKAZMA TAFSILOTLARI OYNASI ===================== -->
+    <div id="screen-payment-details" class="absolute inset-0 bg-black z-[100] hidden flex flex-col h-full w-full">
         <div class="flex items-center justify-between px-4 py-4 pt-5">
             <div class="flex items-center gap-3">
                 <i class="fas fa-chevron-left text-white text-xl p-1 cursor-pointer" onclick="closePaymentScreen()"></i>
@@ -276,9 +457,7 @@
             </button>
         </div>
 
-        <!-- Cards Section -->
         <div class="px-4 mt-2 relative">
-            <!-- Yuboruvchi Karta -->
             <div class="payment-card-bg rounded-2xl p-4 flex items-center justify-between mb-2.5 h-[76px]">
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-lg bg-purple-700 flex flex-col items-center justify-center relative overflow-hidden">
@@ -287,18 +466,17 @@
                         <div class="absolute bottom-0.5 right-1 italic text-white/50 text-[10px] font-bold">H</div>
                     </div>
                     <div>
-                        <h4 class="text-[15px] font-bold text-white leading-tight" id="transferHeaderBalance">12 550 000 so'm</h4>
+                        <h4 class="text-[15px] font-bold text-white leading-tight" id="transferHeaderBalance">0 so'm</h4>
                         <p class="text-[13px] text-gray-400 mt-0.5">Zayriddinov Mukhiddin</p>
                     </div>
                 </div>
                 <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
             </div>
-            
-            <div class="absolute left-10 top-[64px] w-9 h-9 bg-[#242426] rounded-full flex items-center justify-center border-[4px] border-[#121212] z-10 shadow-sm">
+
+            <div class="absolute left-10 top-[64px] w-9 h-9 bg-[#242426] rounded-full flex items-center justify-center border-[4px] border-black z-10 shadow-sm">
                 <i class="fas fa-arrow-down text-gray-300 text-sm"></i>
             </div>
 
-            <!-- Qabul Qiluvchi Karta -->
             <div class="payment-card-bg rounded-2xl p-4 flex items-center gap-4 h-[76px]">
                 <div class="w-12 h-12 rounded-lg bg-[#689f38] flex flex-col items-start justify-end p-1.5 relative">
                     <i class="fas fa-circle-notch text-white/80 absolute top-1.5 left-1.5 text-sm"></i>
@@ -311,10 +489,8 @@
             </div>
         </div>
 
-        <!-- Amount Input & Actions Section -->
         <div class="payment-card-bg rounded-t-3xl mt-5 flex-1 flex flex-col pb-4">
             <div class="flex-1 px-4 py-8 flex flex-col items-center">
-                
                 <div class="flex justify-center items-center w-full mb-6">
                     <div class="relative flex items-center justify-center min-w-[50%]">
                         <input type="text" id="transferAmount" inputmode="numeric" class="bg-transparent text-center text-[34px] font-bold text-white outline-none w-auto max-w-[220px] transition-colors duration-200" placeholder="0" value="">
@@ -323,15 +499,14 @@
                 </div>
 
                 <div id="quickAmounts" class="flex gap-2.5 w-full justify-center mt-2">
-                    <button class="bg-[#121212] text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(65000)">65 000</button>
-                    <button class="bg-[#121212] text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(100000)">100 000</button>
-                    <button class="bg-[#121212] text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(250000)">250 000</button>
-                    <button class="bg-[#121212] text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(500000)">500 000</button>
+                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(65000)">65 000</button>
+                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(100000)">100 000</button>
+                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(250000)">250 000</button>
+                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(500000)">500 000</button>
                 </div>
 
                 <div id="errorDetails" class="hidden w-full flex flex-col mt-0">
                     <p id="errorMsgText" class="text-[#ff5a00] text-[12px] text-center mb-8">Kartada mablag' yetarli emas. Min <span id="minAmount">0</span> so'm</p>
-                    
                     <div class="flex justify-between items-center w-full mb-2">
                         <label class="flex items-center gap-3 cursor-pointer">
                             <div class="w-5 h-5 rounded-[4px] border-[1.5px] border-gray-500 flex items-center justify-center"></div>
@@ -351,17 +526,16 @@
         </div>
     </div>
 
-
-    <!-- MUVAFFAQIYATLI TO'LOV CHEKI OYNASI -->
-    <div id="screen-receipt" class="absolute inset-0 bg-[#0d0d0d] z-[110] hidden flex flex-col h-full w-full overflow-y-auto pb-10">
+    <!-- ===================== MUVAFFAQIYATLI TO'LOV CHEKI OYNASI ===================== -->
+    <div id="screen-receipt" class="absolute inset-0 bg-black z-[110] hidden flex flex-col h-full w-full overflow-y-auto pb-10">
         <div class="flex items-center justify-between px-3 py-4 pt-5">
             <i class="fas fa-chevron-left text-white text-xl p-2 cursor-pointer" onclick="closeReceipt()"></i>
             <h2 class="text-white font-bold text-[17px]">Hisobotlar</h2>
-            <i class="fas fa-share-alt text-[#2196f3] text-xl p-2"></i>
+            <i class="fas fa-share-nodes text-[#2196f3] text-xl p-2"></i>
         </div>
 
         <div class="flex flex-col items-center mt-6">
-            <div class="bg-white rounded-[18px] w-[72px] h-[72px] flex flex-col items-center justify-center relative shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+            <div class="bg-white rounded-[18px] w-[76px] h-[76px] flex flex-col items-center justify-center relative shadow-[0_0_15px_rgba(255,255,255,0.1)]">
                 <i class="fas fa-credit-card text-gray-300 text-2xl absolute top-3"></i>
                 <i class="fas fa-arrow-up text-black text-[15px] font-black absolute top-5 z-10" style="-webkit-text-stroke: 1px white;"></i>
                 <div class="flex items-center gap-[3px] mt-7">
@@ -369,34 +543,34 @@
                     <span class="text-black font-extrabold text-[14px] tracking-tighter mt-0.5">click</span>
                 </div>
             </div>
-            
+
             <p class="text-white mt-5 text-[15px]">Kartaga o'tkazma</p>
-            <h1 class="text-white font-bold text-[28px] mt-1 tracking-tight" id="receiptAmount">0 so'm</h1>
-            
+            <h1 class="text-white font-bold text-[30px] mt-1 tracking-tight" id="receiptAmount">0 so'm</h1>
+
             <div class="flex items-center gap-2.5 mt-3">
-                <i class="far fa-check-circle text-[#2196f3] text-[28px] font-light"></i>
-                <span class="text-[#2196f3] font-bold text-[22px]">Muvaffaqiyatli</span>
+                <i class="far fa-circle-check text-[#2196f3] text-[28px]"></i>
+                <span class="text-[#2196f3] font-bold text-[24px]">Muvaffaqiyatli</span>
             </div>
         </div>
 
         <div class="px-5 mt-10 flex-1">
-            <div class="flex justify-between items-center mb-3">
+            <div class="flex justify-between items-center mb-3.5">
                 <span class="text-gray-400 text-[14px]">Sana va vaqt:</span>
                 <span class="text-gray-300 text-[14px]" id="receiptDate"></span>
             </div>
-            <div class="flex justify-between items-center mb-3">
+            <div class="flex justify-between items-center mb-3.5">
                 <span class="text-gray-400 text-[14px]">To'lov kartasi:</span>
                 <span class="text-gray-300 text-[14px]">986026******8191</span>
             </div>
-            <div class="flex justify-between items-center mb-3">
+            <div class="flex justify-between items-center mb-3.5">
                 <span class="text-gray-400 text-[14px]">Yuboruvchi:</span>
                 <span class="text-gray-300 text-[14px]">MUHIDDIN Z.</span>
             </div>
-            <div class="flex justify-between items-center mb-3">
+            <div class="flex justify-between items-center mb-3.5">
                 <span class="text-gray-400 text-[14px]">Qabul qiluvchining kartasi:</span>
                 <span class="text-gray-300 text-[14px]" id="receiptReceiverCardNumber">860006******0869</span>
             </div>
-            <div class="flex justify-between items-center mb-3">
+            <div class="flex justify-between items-center mb-3.5">
                 <span class="text-gray-400 text-[14px]">Qabul qiluvchi:</span>
                 <span class="text-gray-300 text-[14px]" id="receiptReceiverName">QABUL QILUVCHI</span>
             </div>
@@ -426,12 +600,10 @@
         </div>
     </div>
 
-
-    <!-- PWA INSTALL MODAL -->
+    <!-- ===================== PWA INSTALL MODAL ===================== -->
     <div id="pwaModalOverlay" class="absolute inset-0 bg-black/50 z-[200] hidden flex-col justify-end transition-opacity duration-300 opacity-0" onclick="closePwaModal(event)">
         <div id="pwaBottomSheet" class="bg-[#2c2c2e] rounded-t-3xl p-5 transform translate-y-full transition-transform duration-300 w-full pb-8" onclick="event.stopPropagation()">
             <h3 class="text-center text-white text-[17px] font-medium mb-5 mt-2">O'rnatish va yorliq yaratish</h3>
-            
             <div class="bg-[#3a3a3c] rounded-3xl overflow-hidden mb-2">
                 <div class="flex items-center gap-4 p-4 border-b border-[#4c4c4e] cursor-pointer hover:bg-white/5 active:bg-white/10" onclick="installApp()">
                     <div class="w-[42px] h-[42px] bg-[#8c8c8e] rounded-xl flex items-center justify-center relative">
@@ -445,13 +617,12 @@
                         <p class="text-[#a1a1a6] text-[14px]">Bu ilova o'rnatilmaydi.</p>
                     </div>
                 </div>
-                
                 <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 active:bg-white/10" onclick="closePwaModal()">
                     <div class="flex items-center gap-4">
                         <div class="w-[42px] h-[42px] bg-[#8c8c8e] rounded-xl flex items-center justify-center relative">
                             <span class="text-white font-bold text-lg">V</span>
                             <div class="absolute -bottom-1 -right-1 bg-white rounded-full w-[18px] h-[18px] flex items-center justify-center shadow-sm p-[2px]">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="w-full h-full"><path fill="#FFC107" d="M43.6 20.1H24.2l-6 10.3c2.1 3.5 6 5.8 10.3 5.8 4.7 0 8.7-2.7 10.7-6.6l4.4-7.6c0-.6 0-1.3 0-1.9z"/><path fill="#FF3D00" d="M24 12c-4.4 0-8.2 2.4-10.4 6l6 10.4h19.5C37.3 20 29.8 12 24 12z"/><path fill="#4CAF50" d="M24 36.2c-2.3 0-4.5-.7-6.3-1.9L8.2 18.2C5.4 22 4 26.5 4 31.4 4 41 11.2 48.9 20.5 49.8l5.9-10.3c-0.8-.4-1.6-.8-2.4-1.3z"/><path fill="#1976D2" d="M24 32.2c-4.5 0-8.2-3.7-8.2-8.2s3.7-8.2 8.2-8.2 8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
+                                <i class="fas fa-link text-black text-[9px]"></i>
                             </div>
                         </div>
                         <div>
@@ -465,16 +636,15 @@
         </div>
     </div>
 
-
     <!-- Floating Action Button -->
     <div class="floating-btn" id="fab">
-        <i class="fas fa-sparkles text-white text-xl"></i>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/><path d="M19 3l.7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3z"/></svg>
     </div>
 
     <!-- Bottom Navigation -->
     <div class="bottom-nav" id="bottomNav">
         <div class="nav-item active" onclick="switchTab('home', this)">
-            <i class="fas fa-circle text-[20px]"></i>
+            <span class="w-5 h-5 bg-current" style="clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);"></span>
             <span class="mt-0.5">Asosiy</span>
         </div>
         <div class="nav-item" onclick="switchTab('none', this)">
@@ -482,7 +652,7 @@
             <span class="mt-0.5">To'lov</span>
         </div>
         <div class="nav-item" onclick="switchTab('transfer', this)">
-            <i class="fas fa-exchange-alt text-[20px]"></i>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V4"/><path d="M4 7l3-3 3 3"/><path d="M17 3v17"/><path d="M14 17l3 3 3-3"/></svg>
             <span class="mt-0.5">O'tkazma</span>
         </div>
         <div class="nav-item" onclick="switchTab('none', this)">
@@ -490,8 +660,11 @@
             <span class="mt-0.5">Hisobotlar</span>
         </div>
         <div class="nav-item relative" onclick="switchTab('none', this)">
-            <div class="absolute -top-1 right-2 bg-red-500 text-white text-[8px] font-bold px-1 rounded-sm">New</div>
-            <i class="fas fa-th-large text-[20px]"></i>
+            <div class="absolute -top-1.5 right-2.5 bg-[#ff3b30] text-white text-[9px] font-bold px-1.5 py-[1px] rounded-md">New</div>
+            <div class="grid grid-cols-2 gap-[3px] w-[18px] h-[18px]">
+                <span class="bg-current rounded-[3px]"></span><span class="bg-current rounded-[3px]"></span>
+                <span class="bg-current rounded-[3px]"></span><span class="bg-current rounded-[3px]"></span>
+            </div>
             <span class="mt-0.5 whitespace-nowrap">Mini Apps</span>
         </div>
     </div>
@@ -502,9 +675,8 @@
 
     // GLOBAL BALANSLAR
     let globalTotalBalance = 12550000;
-    let globalCashback = 2458;
+    let globalCashback = 0;
 
-    // Balanslarni yangilovchi funksiya
     function updateBalanceUI() {
         document.getElementById('homeTotalBalance').innerText = formatNumber(globalTotalBalance);
         document.getElementById('homeCashback').innerText = formatNumber(globalCashback);
@@ -514,7 +686,7 @@
     function switchTab(tabId, element) {
         document.getElementById('screen-home').classList.add('hidden');
         document.getElementById('screen-transfer').classList.add('hidden');
-        
+
         if(tabId === 'home') document.getElementById('screen-home').classList.remove('hidden');
         if(tabId === 'transfer') document.getElementById('screen-transfer').classList.remove('hidden');
 
@@ -527,7 +699,7 @@
     const receiverInfo = document.getElementById('receiverInfo');
     const loadingState = document.getElementById('loadingState');
     const successState = document.getElementById('successState');
-    
+
     let currentReceiverName = "";
     let currentReceiverCard = "";
     let typingTimer;
@@ -542,7 +714,7 @@
             receiverInfo.classList.remove('hidden');
             loadingState.classList.remove('hidden');
             successState.classList.add('hidden');
-            
+
             typingTimer = setTimeout(() => {
                 loadingState.classList.add('hidden');
                 successState.classList.remove('hidden');
@@ -553,20 +725,44 @@
         }
     });
 
-    // Qo'lda kiritilgan ism orqali Davom Etish
     function proceedToPaymentFromInput() {
         let manualName = document.getElementById('manualReceiverNameInput').value.trim();
         if(!manualName) manualName = "FOYDALANUVCHI";
-        
+
         let rawCard = document.getElementById('cardInput').value.replace(/\s/g, '');
         let cardInfo = "Karta *" + rawCard.slice(-4);
-        
-        // 8600 bo'lsa Uzcard yozuvini aniqlash kabi vizual detallar uchun
+
         let isHumo = rawCard.startsWith("9860");
         document.getElementById('paymentReceiverBankTag').innerText = isHumo ? "Humo" : "Uz";
-        
+
         openPaymentScreen(manualName.toUpperCase(), cardInfo);
     }
+
+    // --- KARTALARIM ORASIDA O'TKAZMA OYNASI ---
+    function openCardTransfer() {
+        const s = document.getElementById('screen-card-transfer');
+        s.classList.remove('hidden', 'slide-out-right');
+        s.classList.add('slide-in-right');
+        document.getElementById('bottomNav').style.display = 'none';
+        document.getElementById('fab').style.display = 'none';
+    }
+    function closeCardTransfer() {
+        const s = document.getElementById('screen-card-transfer');
+        s.classList.remove('slide-in-right');
+        s.classList.add('slide-out-right');
+        setTimeout(() => {
+            s.classList.add('hidden');
+            document.getElementById('bottomNav').style.display = 'flex';
+            document.getElementById('fab').style.display = 'flex';
+        }, 250);
+    }
+    const cardTransferAmount = document.getElementById('cardTransferAmount');
+    cardTransferAmount.addEventListener('input', function(e) {
+        let raw = e.target.value.replace(/\D/g, '');
+        if (raw.length > 9) raw = raw.substring(0, 9);
+        let v = parseInt(raw) || 0;
+        e.target.value = v > 0 ? formatNumber(v) : '';
+    });
 
     // --- TO'LOV OYNASINI BOShQARISH ---
     function openPaymentScreen(name, cardNum) {
@@ -581,10 +777,10 @@
         const paymentScreen = document.getElementById('screen-payment-details');
         paymentScreen.classList.remove('hidden', 'slide-out-right');
         paymentScreen.classList.add('slide-in-right');
-        
+
         document.getElementById('bottomNav').style.display = 'none';
         document.getElementById('fab').style.display = 'none';
-        
+
         document.getElementById('transferAmount').value = '';
         updateAmountUI(0);
         setTimeout(() => document.getElementById('transferAmount').focus(), 300);
@@ -594,7 +790,7 @@
         const paymentScreen = document.getElementById('screen-payment-details');
         paymentScreen.classList.remove('slide-in-right');
         paymentScreen.classList.add('slide-out-right');
-        
+
         setTimeout(() => {
             paymentScreen.classList.add('hidden');
             document.getElementById('bottomNav').style.display = 'flex';
@@ -609,14 +805,14 @@
         const errorDetails = document.getElementById('errorDetails');
         const errorMsg = document.getElementById('errorMsgText');
         const transferBtn = document.getElementById('transferBtn');
-        
+
         if (value > 0) {
             quickAmounts.classList.add('hidden');
             errorDetails.classList.remove('hidden');
-            
+
             const commission = value * 0.011;
             const total = Math.round(value + commission);
-            
+
             document.getElementById('totalDeduction').innerText = formatNumber(total);
             document.getElementById('minAmount').innerText = formatNumber(total);
 
@@ -626,7 +822,7 @@
                 transferBtn.onclick = null;
             } else {
                 errorMsg.classList.add('hidden');
-                transferBtn.innerHTML = "O'tkazish"; // Qayta faollashganda yozuvni tiklash
+                transferBtn.innerHTML = "O'tkazish";
                 transferBtn.className = "w-full bg-[#2196f3] text-white font-bold py-3.5 rounded-2xl mt-auto text-[15px] active:bg-blue-600 cursor-pointer shadow-lg shadow-blue-500/20 transition-all";
                 transferBtn.onclick = () => initiateTransfer(value, commission);
             }
@@ -655,36 +851,29 @@
     // --- ANIMATSIYA VA BALANS AYIRISH MANTIQI ---
     function initiateTransfer(amount, commission) {
         const transferBtn = document.getElementById('transferBtn');
-        
-        // 2 Soniyalik Animatsiya
+
         transferBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-lg"></i> O\'tkazilmoqda...';
         transferBtn.classList.remove('bg-[#2196f3]', 'active:bg-blue-600', 'shadow-lg');
         transferBtn.classList.add('bg-[#3a3a3c]', 'cursor-wait');
-        transferBtn.onclick = null; // Qayta bosib yuborishni oldini olish
-        
+        transferBtn.onclick = null;
+
         setTimeout(() => {
-            // Asosiy balansdan ayirish
             globalTotalBalance -= Math.round(amount + commission);
-            // 1% Keshbek qo'shish
             globalCashback += Math.floor(amount * 0.01);
-            
-            // Ekranda balanslarni yangilash
+
             updateBalanceUI();
-            
-            // Chekni ko'rsatish
             showReceipt(amount, commission);
-            
-        }, 2000); // 2 soniya kutish
+        }, 2000);
     }
 
     // --- CHEK OYNASI ---
     function showReceipt(amount, commission) {
         const paymentScreen = document.getElementById('screen-payment-details');
         const receiptScreen = document.getElementById('screen-receipt');
-        
+
         document.getElementById('receiptAmount').innerText = `${formatNumber(amount)} so'm`;
         document.getElementById('receiptCommission').innerText = `${formatNumber(Math.round(commission))} so'm`;
-        
+
         const now = new Date();
         const dd = String(now.getDate()).padStart(2, '0');
         const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -695,8 +884,7 @@
 
         const randomId = Math.floor(1000000000 + Math.random() * 9000000000);
         document.getElementById('receiptId').innerText = randomId;
-        
-        // Dinamik ism va karta
+
         document.getElementById('receiptReceiverName').innerText = currentReceiverName;
         document.getElementById('receiptReceiverCardNumber').innerText = currentReceiverCard;
 
@@ -709,7 +897,7 @@
         const receiptScreen = document.getElementById('screen-receipt');
         receiptScreen.classList.remove('slide-in-right');
         receiptScreen.classList.add('slide-out-right');
-        
+
         setTimeout(() => {
             receiptScreen.classList.add('hidden');
             document.getElementById('bottomNav').style.display = 'flex';
@@ -727,7 +915,6 @@
     function openPwaModal() {
         const overlay = document.getElementById('pwaModalOverlay');
         const sheet = document.getElementById('pwaBottomSheet');
-        
         overlay.classList.remove('hidden');
         setTimeout(() => {
             overlay.classList.remove('opacity-0');
@@ -738,10 +925,8 @@
     function closePwaModal(event) {
         const overlay = document.getElementById('pwaModalOverlay');
         const sheet = document.getElementById('pwaBottomSheet');
-        
         sheet.classList.remove('sheet-up');
         overlay.classList.add('opacity-0');
-        
         setTimeout(() => {
             overlay.classList.add('hidden');
         }, 300);
@@ -752,28 +937,24 @@
         if (deferredPrompt) {
             deferredPrompt.prompt();
             deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    console.log('Foydalanuvchi ilovani o\'rnatishga rozi bo\'ldi');
-                }
                 deferredPrompt = null;
             });
         }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-        // Balansni boshlang'ich yuklash
         updateBalanceUI();
-        
-        setTimeout(() => {
-            openPwaModal();
-        }, 1500);
+        // PWA install sheet faqat brauzerda ko'rsatiladi (o'rnatilgan ilova/APK ichida emas)
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (!isStandalone) {
+            setTimeout(() => { openPwaModal(); }, 1500);
+        }
     });
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('sw.js')
             .catch(err => console.error('Service Worker xatosi:', err));
     }
 </script>
 </body>
 </html>
-
