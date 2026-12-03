@@ -7,7 +7,6 @@
     <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.json">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -356,6 +355,43 @@
         </div>
     </div>
 
+    <!-- ===================== HISOBOTLAR OYNA ===================== -->
+    <div id="screen-reports" class="content-area hidden">
+        <div class="flex items-center justify-between px-4 pt-5 pb-1">
+            <h2 class="text-[26px] font-extrabold">Hisobotlar</h2>
+            <div class="flex items-center gap-5 text-[#2196f3]">
+                <i class="fas fa-download text-[21px]"></i>
+                <i class="fas fa-chart-pie text-[21px]"></i>
+            </div>
+        </div>
+
+        <div class="px-4 mt-3">
+            <div class="bg-[#1c1c1e] rounded-2xl flex items-center px-4 py-3">
+                <i class="fas fa-search text-gray-500 mr-2.5 text-[15px]"></i>
+                <input type="text" placeholder="Qidiruv" class="bg-transparent outline-none border-none text-[15px] text-white w-full placeholder-gray-500">
+            </div>
+        </div>
+
+        <div class="flex gap-2.5 px-4 mt-3 overflow-x-auto scrollbar-none">
+            <div class="bg-[#1c1c1e] rounded-full px-4 py-2.5 flex items-center gap-2 shrink-0"><span class="text-[14px] text-gray-200">Kartalar</span><i class="fas fa-chevron-down text-[#2196f3] text-[12px]"></i></div>
+            <div class="bg-[#1c1c1e] rounded-full px-4 py-2.5 flex items-center gap-2 shrink-0"><span class="text-[14px] text-gray-200">Operatsiya turi</span><i class="fas fa-chevron-down text-[#2196f3] text-[12px]"></i></div>
+            <div class="bg-[#1c1c1e] rounded-full px-4 py-2.5 flex items-center gap-2 shrink-0"><span class="text-[14px] text-gray-200">Davr</span><i class="fas fa-chevron-down text-[#2196f3] text-[12px]"></i></div>
+        </div>
+
+        <div class="px-4 mt-4">
+            <div class="card-bg rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-[#2196f3] flex items-center justify-center shrink-0"><i class="far fa-clock text-white text-lg"></i></div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-[16px] font-bold">Monitoringni ulang</h3>
+                    <p class="text-[13px] text-gray-400 mt-0.5 leading-snug">Faqat Click orqali amalga oshirilgan operatsiyalar ko'rsatiladi</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-500 text-sm shrink-0"></i>
+            </div>
+        </div>
+
+        <div class="px-4 pb-10" id="reportsList"></div>
+    </div>
+
     <!-- ===================== KARTALARIM ORASIDA O'TKAZMA OYNASI ===================== -->
     <div id="screen-card-transfer" class="absolute inset-0 bg-black z-[100] hidden flex flex-col h-full w-full">
         <!-- Header -->
@@ -438,75 +474,77 @@
 
     <!-- ===================== O'TKAZMA TAFSILOTLARI OYNASI ===================== -->
     <div id="screen-payment-details" class="absolute inset-0 bg-black z-[100] hidden flex flex-col h-full w-full">
-        <div class="flex items-center justify-between px-4 py-4 pt-5">
-            <div class="flex items-center gap-3">
-                <i class="fas fa-chevron-left text-white text-xl p-1 cursor-pointer" onclick="closePaymentScreen()"></i>
-                <div class="flex items-center gap-2.5">
-                    <div class="w-[38px] h-[38px] rounded-full bg-[#0d1f15] border border-green-900 flex items-center justify-center">
-                        <i class="fas fa-user text-[#2196f3] text-lg"></i>
+        <div class="flex items-center justify-between px-3 py-4 pt-5 gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+                <i class="fas fa-chevron-left text-white text-xl p-1 cursor-pointer shrink-0" onclick="closePaymentScreen()"></i>
+                <div class="w-10 h-10 rounded-full bg-[#2a2a2c] flex items-center justify-center text-[14px] font-bold text-gray-200 shrink-0" id="paymentAvatarInitials">QQ</div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h3 class="text-[16px] font-bold text-white leading-tight truncate" id="paymentReceiverNameHeader">Qabul qiluvchi</h3>
+                        <i class="fas fa-circle-check text-[#2196f3] text-[14px] shrink-0"></i>
                     </div>
-                    <div>
-                        <h3 class="text-[15px] font-bold text-white leading-tight" id="paymentReceiverNameHeader">Qabul qiluvchi</h3>
-                        <p class="text-[12px] text-gray-400" id="paymentReceiverCardHeader">Karta raqam</p>
-                    </div>
-                    <i class="fas fa-ellipsis-v text-gray-400 ml-1 text-sm"></i>
+                    <p class="text-[13px] text-gray-400 truncate" id="paymentReceiverCardHeader">Karta raqam</p>
                 </div>
+                <i class="fas fa-ellipsis-v text-gray-400 text-base shrink-0 px-1"></i>
             </div>
-            <button class="bg-[#1a73e8] text-white text-[12px] font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <button class="bg-[#2196f3] text-white text-[13px] font-medium px-4 py-2 rounded-full flex items-center gap-1.5 shrink-0">
                 <i class="far fa-clock"></i> Tarix
             </button>
         </div>
 
-        <div class="px-4 mt-2 relative">
-            <div class="payment-card-bg rounded-2xl p-4 flex items-center justify-between mb-2.5 h-[76px]">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-purple-700 flex flex-col items-center justify-center relative overflow-hidden">
-                        <i class="fas fa-id-card text-white/90 text-sm mb-0.5"></i>
-                        <span class="text-white text-[11px] font-bold">*8191</span>
-                        <div class="absolute bottom-0.5 right-1 italic text-white/50 text-[10px] font-bold">H</div>
+        <div class="px-4 mt-1 relative">
+            <!-- Yuboruvchi karta -->
+            <div class="payment-card-bg rounded-2xl p-3.5 flex items-center justify-between mb-2.5">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-[#9c2d8f] flex flex-col items-center justify-center relative">
+                        <i class="fas fa-circle-info text-white/90 text-[11px] absolute top-1.5 left-1.5"></i>
+                        <span class="text-white text-[12px] font-bold mt-1">*8191</span>
+                        <span class="absolute bottom-1 right-1.5 text-white/70 text-[12px] font-black italic">H</span>
                     </div>
                     <div>
-                        <h4 class="text-[15px] font-bold text-white leading-tight" id="transferHeaderBalance">0 so'm</h4>
-                        <p class="text-[13px] text-gray-400 mt-0.5">Zayriddinov Mukhiddin</p>
+                        <h4 class="text-[16px] font-bold text-white leading-tight" id="transferHeaderBalance">0 so'm</h4>
+                        <p class="text-[13px] text-gray-400 mt-0.5">Карта HUMO</p>
                     </div>
                 </div>
-                <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
+                <i class="fas fa-chevron-down text-gray-400 text-base"></i>
             </div>
 
-            <div class="absolute left-10 top-[64px] w-9 h-9 bg-[#242426] rounded-full flex items-center justify-center border-[4px] border-black z-10 shadow-sm">
-                <i class="fas fa-arrow-down text-gray-300 text-sm"></i>
+            <div class="absolute right-6 top-[52px] w-10 h-10 bg-[#1c1c1e] rounded-full flex items-center justify-center border-[4px] border-black z-10">
+                <i class="fas fa-arrow-down text-white text-base"></i>
             </div>
 
-            <div class="payment-card-bg rounded-2xl p-4 flex items-center gap-4 h-[76px]">
-                <div class="w-12 h-12 rounded-lg bg-[#689f38] flex flex-col items-start justify-end p-1.5 relative">
-                    <i class="fas fa-circle-notch text-white/80 absolute top-1.5 left-1.5 text-sm"></i>
-                    <span class="text-white font-black text-[13px] self-end pr-0.5 italic tracking-tighter" id="paymentReceiverBankTag">Uz</span>
+            <!-- Qabul qiluvchi karta -->
+            <div class="payment-card-bg rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-[#17408b] flex items-center justify-center relative">
+                        <i class="fas fa-circle-notch text-white text-[18px]"></i>
+                        <span class="absolute bottom-1 right-1.5 text-white/70 text-[12px] font-black italic" id="paymentReceiverBankTag">H</span>
+                    </div>
+                    <div>
+                        <h4 class="text-[16px] font-bold text-white leading-tight" id="paymentReceiverNameCard">Qabul Qiluvchi</h4>
+                        <p class="text-[13px] text-gray-400 mt-0.5" id="paymentReceiverCardSub">Karta raqami</p>
+                    </div>
                 </div>
-                <div>
-                    <h4 class="text-[15px] font-bold text-white leading-tight" id="paymentReceiverNameCard">Qabul Qiluvchi</h4>
-                    <p class="text-[13px] text-gray-400 mt-0.5" id="paymentReceiverCardSub">Karta raqami</p>
-                </div>
+                <i class="fas fa-chevron-down text-gray-400 text-base"></i>
             </div>
         </div>
 
-        <div class="payment-card-bg rounded-t-3xl mt-5 flex-1 flex flex-col pb-4">
-            <div class="flex-1 px-4 py-8 flex flex-col items-center">
-                <div class="flex justify-center items-center w-full mb-6">
-                    <div class="relative flex items-center justify-center min-w-[50%]">
-                        <input type="text" id="transferAmount" inputmode="numeric" class="bg-transparent text-center text-[34px] font-bold text-white outline-none w-auto max-w-[220px] transition-colors duration-200" placeholder="0" value="">
-                        <span id="currencyLabel" class="text-[22px] text-white font-bold ml-1.5 mb-1 transition-colors duration-200">so'm</span>
-                    </div>
+        <div class="flex-1 flex flex-col px-4 pt-6 pb-6">
+            <div class="flex-1 flex flex-col items-center justify-center w-full">
+                <div class="flex items-end justify-center">
+                    <input type="text" id="transferAmount" inputmode="numeric" class="bg-transparent text-center text-[40px] font-bold text-white outline-none w-auto max-w-[240px] transition-colors duration-200" placeholder="0" value="">
+                    <span id="currencyLabel" class="text-[24px] text-gray-400 font-bold ml-1.5 mb-1.5 transition-colors duration-200">so'm</span>
                 </div>
 
-                <div id="quickAmounts" class="flex gap-2.5 w-full justify-center mt-2">
-                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(65000)">65 000</button>
-                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(100000)">100 000</button>
-                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(250000)">250 000</button>
-                    <button class="bg-black text-gray-300 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(500000)">500 000</button>
+                <div id="quickAmounts" class="flex gap-2.5 w-full justify-center mt-8 flex-wrap">
+                    <button class="bg-[#1c1c1e] text-gray-200 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(65000)">65 000</button>
+                    <button class="bg-[#1c1c1e] text-gray-200 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(100000)">100 000</button>
+                    <button class="bg-[#1c1c1e] text-gray-200 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(250000)">250 000</button>
+                    <button class="bg-[#1c1c1e] text-gray-200 text-[13px] px-4 py-2.5 rounded-full font-medium" onclick="setAmount(500000)">500 000</button>
                 </div>
 
-                <div id="errorDetails" class="hidden w-full flex flex-col mt-0">
-                    <p id="errorMsgText" class="text-[#ff5a00] text-[12px] text-center mb-8">Kartada mablag' yetarli emas. Min <span id="minAmount">0</span> so'm</p>
+                <div id="errorDetails" class="hidden w-full flex flex-col mt-6">
+                    <p id="errorMsgText" class="text-[#ff5a00] text-[12px] text-center mb-6">Kartada mablag' yetarli emas. Min <span id="minAmount">0</span> so'm</p>
                     <div class="flex justify-between items-center w-full mb-2">
                         <label class="flex items-center gap-3 cursor-pointer">
                             <div class="w-5 h-5 rounded-[4px] border-[1.5px] border-gray-500 flex items-center justify-center"></div>
@@ -518,11 +556,11 @@
                         </div>
                     </div>
                 </div>
-
-                <button id="transferBtn" class="w-full bg-[#3a3a3c] text-gray-400 font-bold py-3.5 rounded-2xl mt-auto text-[15px] cursor-not-allowed transition-all">
-                    O'tkazish
-                </button>
             </div>
+
+            <button id="transferBtn" class="w-full bg-[#3a3a3c] text-gray-400 font-bold py-3.5 rounded-2xl mt-auto text-[15px] cursor-not-allowed transition-all">
+                O'tkazish
+            </button>
         </div>
     </div>
 
@@ -600,42 +638,6 @@
         </div>
     </div>
 
-    <!-- ===================== PWA INSTALL MODAL ===================== -->
-    <div id="pwaModalOverlay" class="absolute inset-0 bg-black/50 z-[200] hidden flex-col justify-end transition-opacity duration-300 opacity-0" onclick="closePwaModal(event)">
-        <div id="pwaBottomSheet" class="bg-[#2c2c2e] rounded-t-3xl p-5 transform translate-y-full transition-transform duration-300 w-full pb-8" onclick="event.stopPropagation()">
-            <h3 class="text-center text-white text-[17px] font-medium mb-5 mt-2">O'rnatish va yorliq yaratish</h3>
-            <div class="bg-[#3a3a3c] rounded-3xl overflow-hidden mb-2">
-                <div class="flex items-center gap-4 p-4 border-b border-[#4c4c4e] cursor-pointer hover:bg-white/5 active:bg-white/10" onclick="installApp()">
-                    <div class="w-[42px] h-[42px] bg-[#8c8c8e] rounded-xl flex items-center justify-center relative">
-                        <span class="text-white font-bold text-lg">V</span>
-                        <div class="absolute -bottom-1 -right-1 bg-white rounded-full w-[18px] h-[18px] flex items-center justify-center shadow-sm">
-                            <i class="fas fa-arrow-down text-black text-[10px] font-bold"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="text-white font-medium text-[16px]">O'rnatish</h4>
-                        <p class="text-[#a1a1a6] text-[14px]">Bu ilova o'rnatilmaydi.</p>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 active:bg-white/10" onclick="closePwaModal()">
-                    <div class="flex items-center gap-4">
-                        <div class="w-[42px] h-[42px] bg-[#8c8c8e] rounded-xl flex items-center justify-center relative">
-                            <span class="text-white font-bold text-lg">V</span>
-                            <div class="absolute -bottom-1 -right-1 bg-white rounded-full w-[18px] h-[18px] flex items-center justify-center shadow-sm p-[2px]">
-                                <i class="fas fa-link text-black text-[9px]"></i>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-medium text-[16px]">Yorliq yaratish</h4>
-                            <p class="text-[#a1a1a6] text-[14px]">Yorliqlar Chrome ichida ochiladi</p>
-                        </div>
-                    </div>
-                    <i class="fas fa-chevron-right text-[#a1a1a6] text-sm mr-1"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Floating Action Button -->
     <div class="floating-btn" id="fab">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/><path d="M19 3l.7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3z"/></svg>
@@ -655,7 +657,7 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V4"/><path d="M4 7l3-3 3 3"/><path d="M17 3v17"/><path d="M14 17l3 3 3-3"/></svg>
             <span class="mt-0.5">O'tkazma</span>
         </div>
-        <div class="nav-item" onclick="switchTab('none', this)">
+        <div class="nav-item" onclick="switchTab('reports', this)">
             <i class="fas fa-chart-pie text-[20px]"></i>
             <span class="mt-0.5">Hisobotlar</span>
         </div>
@@ -686,9 +688,11 @@
     function switchTab(tabId, element) {
         document.getElementById('screen-home').classList.add('hidden');
         document.getElementById('screen-transfer').classList.add('hidden');
+        document.getElementById('screen-reports').classList.add('hidden');
 
         if(tabId === 'home') document.getElementById('screen-home').classList.remove('hidden');
         if(tabId === 'transfer') document.getElementById('screen-transfer').classList.remove('hidden');
+        if(tabId === 'reports') document.getElementById('screen-reports').classList.remove('hidden');
 
         document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
         element.classList.add('active');
@@ -773,6 +777,12 @@
         document.getElementById('paymentReceiverCardHeader').innerText = cardNum;
         document.getElementById('paymentReceiverNameCard').innerText = name;
         document.getElementById('paymentReceiverCardSub').innerText = cardNum;
+
+        // Avatar bosh harflari
+        const initials = name.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+        document.getElementById('paymentAvatarInitials').innerText = initials || 'U';
+        // Bank yorlig'i (Humo / Uzcard)
+        document.getElementById('paymentReceiverBankTag').innerText = /9860/.test(cardNum) ? 'H' : 'Uz';
 
         const paymentScreen = document.getElementById('screen-payment-details');
         paymentScreen.classList.remove('hidden', 'slide-out-right');
@@ -888,6 +898,9 @@
         document.getElementById('receiptReceiverName').innerText = currentReceiverName;
         document.getElementById('receiptReceiverCardNumber').innerText = currentReceiverCard;
 
+        // Har bir o'tkazma Hisobotlar bo'limiga qo'shiladi
+        addTransaction(amount, commission);
+
         paymentScreen.classList.add('hidden');
         receiptScreen.classList.remove('hidden', 'slide-out-right');
         receiptScreen.classList.add('slide-in-right');
@@ -905,56 +918,61 @@
         }, 250);
     }
 
-    // --- PWA O'RNATISH MANTIQI ---
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-    });
-
-    function openPwaModal() {
-        const overlay = document.getElementById('pwaModalOverlay');
-        const sheet = document.getElementById('pwaBottomSheet');
-        overlay.classList.remove('hidden');
-        setTimeout(() => {
-            overlay.classList.remove('opacity-0');
-            sheet.classList.add('sheet-up');
-        }, 10);
+    // --- HISOBOTLAR (TRANZAKSIYALAR TARIXI) ---
+    const uzMonths = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+    function todayLabel() {
+        const n = new Date();
+        return String(n.getDate()).padStart(2, '0') + ' ' + uzMonths[n.getMonth()];
     }
 
-    function closePwaModal(event) {
-        const overlay = document.getElementById('pwaModalOverlay');
-        const sheet = document.getElementById('pwaBottomSheet');
-        sheet.classList.remove('sheet-up');
-        overlay.classList.add('opacity-0');
-        setTimeout(() => {
-            overlay.classList.add('hidden');
-        }, 300);
+    function txIcon(type) {
+        if (type === 'tezqr')
+            return '<div class="w-[46px] h-[46px] rounded-xl bg-white flex items-center justify-center shrink-0"><div class="bg-[#ff5a00] rounded-md px-1 py-0.5 text-white text-[8px] font-black leading-[1.1] text-center">TEZ<br>QR</div></div>';
+        if (type === 'visa')
+            return '<div class="w-[46px] h-[46px] rounded-xl bg-white flex flex-col items-center justify-center leading-none shrink-0"><span class="text-[#1a1f71] font-black text-[11px] italic">VISA</span><div class="flex items-center gap-[2px] mt-[3px]"><span class="w-[7px] h-[7px] bg-[#2196f3] rounded-full"></span><span class="text-black font-extrabold text-[9px]">click</span></div></div>';
+        return '<div class="w-[46px] h-[46px] rounded-xl bg-white flex flex-col items-center justify-center relative shrink-0"><i class="fas fa-arrow-up text-black text-[12px] absolute top-[7px]"></i><div class="flex items-center gap-[2px] mt-[13px]"><span class="w-[7px] h-[7px] bg-[#2196f3] rounded-full"></span><span class="text-black font-extrabold text-[9px]">click</span></div></div>';
     }
 
-    function installApp() {
-        closePwaModal();
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choiceResult) => {
-                deferredPrompt = null;
+    let transactions = [
+        {date: '20 noyabr', title: 'TezQR', sub: 'Internet xizmatlar', amount: -6000, time: '08:41', icon: 'tezqr'},
+        {date: '20 noyabr', title: "Visa kartasiga o'tkazma (UZS)", sub: "O'tkazmalar", amount: 24000, time: '08:28', icon: 'visa'},
+        {date: '10 noyabr', title: "Visa kartasiga o'tkazma (UZS)", sub: "O'tkazmalar", amount: 23000, time: '19:59', icon: 'visa'},
+        {date: '03 noyabr', title: 'TezQR', sub: 'Internet xizmatlar', amount: -12000, time: '10:15', icon: 'tezqr'}
+    ];
+
+    function renderTransactions() {
+        const wrap = document.getElementById('reportsList');
+        if (!wrap) return;
+        const groups = [];
+        transactions.forEach(t => {
+            let g = groups.find(x => x.date === t.date);
+            if (!g) { g = {date: t.date, items: []}; groups.push(g); }
+            g.items.push(t);
+        });
+        let html = '';
+        groups.forEach(g => {
+            const spent = g.items.filter(i => i.amount < 0).reduce((s, i) => s + Math.abs(i.amount), 0);
+            html += `<div class="flex items-center justify-between mt-6 mb-3"><div><h3 class="text-[17px] font-bold">${g.date}</h3><p class="text-[13px] text-gray-500">Sarflangan</p></div>${spent > 0 ? `<span class="text-[15px] text-gray-300">- ${formatNumber(spent)} so'm</span>` : ''}</div>`;
+            g.items.forEach(i => {
+                const pos = i.amount >= 0;
+                const amtStr = (pos ? '+' : '-') + formatNumber(Math.abs(i.amount)) + " so'm";
+                html += `<div class="card-bg rounded-2xl p-3.5 flex items-center justify-between mb-2.5"><div class="flex items-center gap-3.5 min-w-0">${txIcon(i.icon)}<div class="min-w-0"><h4 class="text-[15px] font-bold leading-tight">${i.title}</h4><p class="text-[13px] text-gray-500 mt-0.5">${i.sub}</p></div></div><div class="text-right shrink-0 ml-2"><p class="text-[15px] font-bold ${pos ? 'text-[#1db954]' : 'text-white'}">${amtStr}</p><p class="text-[12px] text-gray-500 mt-0.5">${i.time}</p></div></div>`;
             });
-        }
+        });
+        wrap.innerHTML = html;
+    }
+
+    function addTransaction(amount, commission) {
+        const n = new Date();
+        const time = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+        transactions.unshift({date: todayLabel(), title: "Kartaga o'tkazma", sub: "O'tkazmalar", amount: -(amount), time: time, icon: 'transfer'});
+        renderTransactions();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
         updateBalanceUI();
-        // PWA install sheet faqat brauzerda ko'rsatiladi (o'rnatilgan ilova/APK ichida emas)
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        if (!isStandalone) {
-            setTimeout(() => { openPwaModal(); }, 1500);
-        }
+        renderTransactions();
     });
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js')
-            .catch(err => console.error('Service Worker xatosi:', err));
-    }
 </script>
 </body>
 </html>
